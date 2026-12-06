@@ -1,0 +1,20 @@
+﻿# R session files
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+
+# Temporary files
+.Renviron
+.Rapp.history
+*.tmp
+*.log
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Raw source snapshots pending redistribution review
+data/raw/iihs_source.html
+data/raw/iihs_tables.rds
+data/raw/iihs_table_*.csv

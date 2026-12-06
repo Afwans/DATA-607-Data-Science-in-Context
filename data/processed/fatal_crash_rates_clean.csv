@@ -1,0 +1,13 @@
+age,sex,numerator,denominator,rate,published_rate,metric
+16-19,Male,2268,24773280873,9.155024768931016,9.2,Fatal crash involvements per 100 million miles
+20-29,Male,7231,103551242731,6.983016146686248,7,Fatal crash involvements per 100 million miles
+30-59,Male,14700,662258967734,2.2196754919450687,2.2,Fatal crash involvements per 100 million miles
+60-69,Male,3319,194486635148,1.7065439984985677,1.7,Fatal crash involvements per 100 million miles
+≥70,Male,3350,116384336202,2.8783942146524284,2.9,Fatal crash involvements per 100 million miles
+Overall,Male,30956,1101454462689,2.810465711349208,2.8,Fatal crash involvements per 100 million miles
+16-19,Female,931,17958953050,5.184043843803022,5.2,Fatal crash involvements per 100 million miles
+20-29,Female,3205,99971939624,3.205899587478429,3.2,Fatal crash involvements per 100 million miles
+30-59,Female,6770,469345549163,1.4424340471691215,1.4,Fatal crash involvements per 100 million miles
+60-69,Female,1470,102811834430,1.4297964900148314,1.4,Fatal crash involvements per 100 million miles
+≥70,Female,1638,48262219156,3.393959143704983,3.4,Fatal crash involvements per 100 million miles
+Overall,Female,14034,738350495423,1.9007233132497514,1.9,Fatal crash involvements per 100 million miles

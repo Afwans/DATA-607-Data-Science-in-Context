@@ -1,0 +1,8 @@
+table,caption,rows,columns,file
+1,"Motor vehicle crash deaths by type and sex, 1975-2024",54,17,iihs_table_01.csv
+2,"Passenger vehicle occupant deaths per 100,000 people by sex, 1975-2024",54,10,iihs_table_02.csv
+3,"Passenger vehicle fatal crash rates per 100 million miles traveled, by driver sex, 2022",10,10,iihs_table_03.csv
+4,"Passenger vehicle occupant deaths per 100,000 people by age and sex, 2024",21,10,iihs_table_04.csv
+5,"Fatally injured passenger vehicle drivers with BACs ≥ 0.08%, 1982-2024",48,10,iihs_table_05.csv
+6,"Percentage of fatal crash involvements for male and female passenger vehicle drivers coded as speeding, 1982-2024",48,10,iihs_table_06.csv
+7,"Percentage of fatal crash involvements for male and female passenger vehicle drivers coded as speeding by age, 2024",11,10,iihs_table_07.csv

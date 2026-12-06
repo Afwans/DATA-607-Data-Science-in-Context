@@ -1,0 +1,13 @@
+age,sex,numerator,denominator,rate,published_rate,metric
+15-19,Male,815,2239,36.40017865118356,36,Percent of fatal crash involvements coded as speeding
+20-29,Male,1839,6331,29.047543831938082,29,Percent of fatal crash involvements coded as speeding
+30-59,Male,2494,13451,18.541372388669988,19,Percent of fatal crash involvements coded as speeding
+60-69,Male,371,3245,11.432973805855163,11,Percent of fatal crash involvements coded as speeding
+≥70,Male,264,3339,7.9065588499550765,8,Percent of fatal crash involvements coded as speeding
+Overall,Male,5830,28724,20.296616070185213,20,Percent of fatal crash involvements coded as speeding
+15-19,Female,185,886,20.880361173814897,21,Percent of fatal crash involvements coded as speeding
+20-29,Female,456,2675,17.046728971962615,17,Percent of fatal crash involvements coded as speeding
+30-59,Female,682,6080,11.217105263157896,11,Percent of fatal crash involvements coded as speeding
+60-69,Female,102,1420,7.183098591549296,7,Percent of fatal crash involvements coded as speeding
+≥70,Female,85,1675,5.074626865671641,5,Percent of fatal crash involvements coded as speeding
+Overall,Female,1513,12765,11.852722287504896,12,Percent of fatal crash involvements coded as speeding

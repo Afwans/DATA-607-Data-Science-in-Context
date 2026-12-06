@@ -1,0 +1,127 @@
+---
+title: "Simpson's Paradox"
+subtitle: "Are men or women safer drivers?"
+author: "Mohd Afwan Shaikh | CUNY SPS | DATA 607"
+output:
+  ioslides_presentation:
+    widescreen: true
+    smaller: true
+    self_contained: true
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo=FALSE, warning=FALSE, message=FALSE, fig.align='center', dpi=120)
+library(ggplot2)
+root <- 'data/processed'
+required <- c('fatal_crash_rates_clean.csv','fatal_crash_rates_standardized.csv','simpsons_paradox_results.csv','historical_mileage_digitized.csv','historical_published_means.csv')
+if (!all(file.exists(file.path(root, required)))) stop('Run both existing analysis scripts from the project folder before knitting.')
+crash <- read.csv(file.path(root, required[1]))
+adj <- read.csv(file.path(root, required[2]))
+results <- read.csv(file.path(root, required[3]))
+points <- read.csv(file.path(root, required[4]))
+means <- read.csv(file.path(root, required[5]))
+crash$age <- factor(crash$age, levels=unique(crash$age))
+long <- rbind(data.frame(miles=points$annual_miles, sex='Male', rate=points$male_rate), data.frame(miles=points$annual_miles, sex='Female', rate=points$female_rate))
+palette <- c(Male='#087E91', Female='#C45A25')
+theme_set(theme_minimal(base_size=14)+theme(panel.grid.minor=element_blank(),legend.position='bottom', text=element_text(colour='#142D46'), plot.background=element_rect(fill='#FFFFFF',colour=NA), panel.background=element_rect(fill='#FFFFFF',colour=NA), legend.background=element_rect(fill='#FFFFFF',colour=NA), plot.title=element_text(face='bold')))
+```
+
+<style>
+slides > slide {background:#F0F6FA!important;color:#102A43;border-top:10px solid #087E91;padding:32px 52px!important;box-sizing:border-box;}
+slides > slide.title-slide {background:linear-gradient(125deg,#102A43,#164E63)!important;border-top:10px solid #F5B85A;}
+.title-slide hgroup h1,.title-slide hgroup h2,.title-slide hgroup p {color:white!important;}
+h2 {color:#102A43!important;font-size:34px!important;letter-spacing:-.6px;font-weight:700!important;}
+article {font-size:20px!important;color:#102A43!important;margin-top:22px!important;}
+article p {margin:8px 0!important;} strong {color:#087E91;} a {color:#087E91!important;}
+.cards {display:flex;gap:18px;margin:12px 0 18px;align-items:stretch;}
+.panel {flex:1;min-width:0;background:white;border-radius:12px;padding:18px 20px;box-shadow:0 3px 12px rgba(16,42,67,.08);border-top:4px solid #087E91;box-sizing:border-box;}
+.orange {border-top-color:#C45A25;} .tag {font-size:14px;letter-spacing:1.2px;font-weight:700;color:#087E91;text-transform:uppercase;}
+.orange .tag {color:#C45A25;} .big {font-size:36px;font-weight:700;line-height:1.15;margin:9px 0;color:#102A43;}
+.detail {font-size:18px;line-height:1.45;color:#40576A;} .takeaway {background:#164E63;color:white;border-radius:9px;padding:13px 18px;margin:14px 0;font-size:20px;line-height:1.3;}
+.small-note {font-size:14px;line-height:1.35;color:#40576A;} .steps {display:flex;gap:8px;margin:10px 0 18px;}
+.step {flex:1;background:#164E63;color:white;border-radius:8px;text-align:center;padding:12px 3px;font-size:16px;line-height:1.4;} .step:last-child {background:#C45A25;} .step span {display:block;color:#D5E9EF;font-size:13px;}
+.section-label {font-size:19px;font-weight:700;margin:12px 0 6px;}.refs {font-size:15px;line-height:1.45;} .refs p {margin:7px 0!important;}
+.chartpanel {background:white;border-radius:12px;padding:6px 12px;box-sizing:border-box;} .chartpanel p {margin:0!important;}
+</style>
+<script>
+// Reset a remembered slide fragment on each new document load, not on navigation.
+(function(){if(location.hash && location.hash !== '#1'){history.replaceState(null,'',location.pathname+location.search+'#1');}})();
+</script>
+
+## What is Simpson's Paradox?
+
+A relationship can reverse when data are separated into relevant groups.
+
+<div class="cards">
+<div class="panel"><div class="tag">01 / Overall comparison</div><div class="big">A &gt; B</div><div class="detail">The combined data suggest A has a higher rate.</div></div>
+<div class="panel orange"><div class="tag">02 / Within each subgroup</div><div class="big">A &lt; B</div><div class="detail">The direction reverses when comparable groups are examined.</div></div>
+</div>
+<div class="takeaway">Different group weights and baseline rates can change the overall association.</div>
+<p class="small-note">A reversal in just one subgroup is not a strict Simpson's paradox.</p>
+<div class="notes">40 seconds. Explain group composition and baseline rates.</div>
+
+## Two sources, one research question
+
+<div class="cards">
+<div class="panel"><div class="tag">Modern US data · IIHS / FARS</div><div class="big">2022–2024</div><div class="detail">Fatal crash involvement<br>Occupant deaths and speeding<br>7 extracted HTML tables</div></div>
+<div class="panel orange"><div class="tag">Historical UK data · Forsyth et al.</div><div class="big">1995</div><div class="detail">Published mean accident rates<br>Annual driving distance<br>7 approximate graph readings</div></div>
+</div>
+<div class="section-label">Research methodology in R</div>
+<div class="steps"><div class="step"><span>01</span>Extract</div><div class="step"><span>02</span>Preserve</div><div class="step"><span>03</span>Clean</div><div class="step"><span>04</span>Calculate</div><div class="step"><span>05</span>Validate</div><div class="step"><span>06</span>Visualize</div></div>
+<div class="takeaway">Different populations, periods and outcomes. Each dataset is analyzed independently.</div>
+<div class="notes">40 seconds. Explain rvest, rate calculation, age standardization and digitization.</div>
+
+## Modern IIHS data: no strict reversal
+
+<div class="chartpanel">
+
+```{r modern, fig.width=10, fig.height=2.65, out.width='92%'}
+ggplot(subset(crash, !grepl('overall|total|all ages|unknown',age,ignore.case=TRUE)),aes(age,rate,fill=sex))+geom_col(position='dodge',width=.72)+scale_fill_manual(values=palette)+labs(x=NULL,y='Fatal crash involvements / 100M miles',fill=NULL)+theme(legend.position='top',axis.title.y=element_text(size=11))
+```
+
+</div>
+<div class="cards">
+<div class="panel"><div class="tag">Age-standardized · Male</div><div class="big">`r sprintf('%.3f',adj$weighted_rate[adj$sex=='Male'])`</div></div>
+<div class="panel orange"><div class="tag">Age-standardized · Female</div><div class="big">`r sprintf('%.3f',adj$weighted_rate[adj$sex=='Female'])`</div></div>
+<div class="panel"><div class="tag">Strict reversals</div><div class="big">`r sum(results$strict_simpsons_paradox)` / `r nrow(results)`</div></div>
+</div>
+<p class="small-note">Age 70+ is the only opposing age group in the fatal crash comparison. Rates are per 100 million miles.</p>
+<div class="notes">50 seconds. Explain that the overall and standardized direction is unchanged; the other two tests also returned false.</div>
+
+## Historical example: the direction reverses
+
+<div class="cards">
+<div class="panel" style="flex:0 0 29%"><div class="tag">Published mean rates</div><div class="big" style="color:#087E91">`r means$published_mean_rate[means$sex=='Male']`</div>Male drivers<div class="big" style="color:#C45A25">`r means$published_mean_rate[means$sex=='Female']`</div>Female drivers<p class="small-note">Accidents per million miles.<br>Mean annual mileage: 8,350 vs 4,766.</p></div>
+<div class="panel" style="padding:10px 12px"><div class="tag">At equivalent annual mileage</div>
+
+```{r historical, fig.width=7.4, fig.height=3.3, out.width='100%'}
+ggplot(long,aes(miles,rate,color=sex))+geom_line(linewidth=1.2)+geom_point(size=2.8)+scale_color_manual(values=palette)+scale_x_continuous(breaks=c(500,5000,10000,15000,20000),labels=c('0.5k','5k','10k','15k','20k'))+labs(x='Annual driving distance (miles)',y='Accidents / million miles',color=NULL)+theme(legend.position='top',plot.margin=margin(3,8,3,3),axis.title=element_text(size=11))
+```
+
+</div></div>
+<div class="takeaway">Male rates are higher at all seven digitized mileage points, reversing the published mean comparison.</div>
+<p class="small-note">Approximate graph readings: Elvik et al. (2009), Fig. 4.2. Original exposure weights unavailable; aggregate rates cannot be independently reconstructed.</p>
+<div class="notes">70 seconds. Compare the published means with the digitized curves; distinguish accidents from fatal crash involvement.</div>
+
+## Why this matters in practice
+
+<div class="section-label">Business case · Automobile insurance risk analysis</div>
+<div class="cards">
+<div class="panel orange"><div class="tag">Misleading shortcut</div><div class="big" style="font-size:28px">Raw averages</div><div class="detail">Compare group averages and assume they reflect individual risk. Differences in exposure may distort the comparison.</div></div>
+<div class="panel"><div class="tag">Better approach</div><div class="big" style="font-size:28px">Exposure-aware analysis</div><div class="detail">Account for mileage, age and relevant exposure variables. Validate subgroup results before drawing conclusions.</div></div>
+</div>
+<div class="steps"><div class="step">Measure exposure</div><div class="step">Compare subgroups</div><div class="step">Validate results</div></div>
+<div class="takeaway">Use lawful, fair risk factors. Descriptive associations do not establish causation.</div>
+<div class="notes">50 seconds. Explain exposure-adjusted analysis and model validation.</div>
+
+## Conclusion & references
+
+<div class="cards"><div class="panel"><div class="tag">Modern IIHS</div><div class="big" style="font-size:28px">No strict reversal</div><div class="detail">Age-based comparisons</div></div><div class="panel orange"><div class="tag">Historical UK study</div><div class="big" style="font-size:28px">Documented reversal</div><div class="detail">Mileage-based comparison, illustrated by estimates</div></div></div>
+<div class="takeaway">Test the pattern, do not assume it.</div>
+<div class="section-label">References</div>
+<div class="refs">
+<p>IIHS. <a href="https://www.iihs.org/research-areas/fatality-statistics/detail/males-and-females">Fatality Facts: Males and females.</a></p>
+<p>Elvik et al. (2009). <em>The Handbook of Road Safety Measures</em>, 2nd ed., p. 86, <a href="https://api.pageplace.de/preview/DT0400.9781848552517_A24067762/preview-9781848552517_A24067762.pdf#page=99">Figure 4.2</a>, citing Forsyth et al. (1995).</p>
+<p>Elvik (2025). Simpson’s paradox: A collection of examples from road safety studies and emergency medicine. <a href="https://doi.org/10.1016/j.trip.2025.101471">DOI</a>.</p>
+</div>
+<div class="notes">30 seconds. Emphasize denominators and subgroup composition.</div>
