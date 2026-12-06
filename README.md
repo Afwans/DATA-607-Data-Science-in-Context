@@ -15,7 +15,8 @@ when important explanatory variables are overlooked.
 
 ## Live Presentation
 
-[View the interactive presentation](https://afwans.github.io/DATA-607-Data-Science-in-Context/)
+- [GitHub Pages Presentation](https://afwans.github.io/DATA-607-Data-Science-in-Context/)
+- [RPubs Presentation](https://rpubs.com/AfwanS/simpsons-paradox-road-safety)
 
 ## Research Questions
 
@@ -124,3 +125,4 @@ Developed for DATA 607 at CUNY SPS.
 
 Original data and research remain subject to their
 respective source terms and attribution requirements.
+
